@@ -53,7 +53,7 @@ interface Settings { revision: string; columns: string[]; hasApiKey: boolean; }
   `,
   styles: `
     fieldset { border: 0; padding: 0; min-width: 0; }
-    legend { font-size: 1.3rem; font-weight: 600; margin-bottom: 20px; }
+    legend, h3 { font-size: 1.3rem; font-weight: 600; margin-bottom: 20px; }
     .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 20px 0; }
     .column { display: flex; gap: 12px; align-items: start; margin: 0; }
     .column input { width: auto; flex: none; margin-top: 4px; }
