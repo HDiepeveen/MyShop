@@ -7,7 +7,7 @@ import { OverheidIoSettingsPage } from './overheid-io-settings';
   template: `
     <h1>Voertuiginstellingen</h1>
     <div class="actions" role="tablist" aria-label="Voertuiggegevensbron" (keydown)="switchTab($event)">
-      <button type="button" role="tab" id="rdw-tab" aria-controls="rdw-panel" [attr.aria-selected]="tab() === 'rdw'" [attr.tabindex]="tab() === 'rdw' ? 0 : -1" (click)="tab.set('rdw')">RDW-instellingen</button>
+      <button type="button" role="tab" id="rdw-tab" aria-controls="rdw-panel" [attr.aria-selected]="tab() === 'rdw'" [attr.tabindex]="tab() === 'rdw' ? 0 : -1" (click)="tab.set('rdw')">RDW</button>
       <button type="button" role="tab" id="overheid-tab" aria-controls="overheid-panel" [attr.aria-selected]="tab() === 'overheid'" [attr.tabindex]="tab() === 'overheid' ? 0 : -1" (click)="tab.set('overheid')">Overheid.io</button>
     </div>
     <section role="tabpanel" id="rdw-panel" aria-labelledby="rdw-tab" [hidden]="tab() !== 'rdw'"><app-rdw-settings /></section>
