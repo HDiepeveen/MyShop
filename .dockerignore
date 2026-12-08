@@ -1,0 +1,16 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
+.git
+**/.env
+**/.env.*
+**/appsettings.*.json
+**/App_Data
+**/*.bak
+**/*.bacpac
+**/*.log
+**/*.key
+**/*.pem
+**/secrets.json

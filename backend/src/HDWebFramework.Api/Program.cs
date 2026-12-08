@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using HDWebFramework.Infrastructure.Persistence;
 using HDWebFramework.Api.Storefront;
 using HDWebFramework.Api.Security;
 using HDWebFramework.Api;
@@ -7,7 +9,7 @@ using HDWebFramework.Api.Dashboard;
 
 
 
-var builder = WebApplication.CreateBuilder(args.Where(arg => arg is not "--create-admin" and not "--reset-admin" and not "--upgrade-framework").ToArray());
+var builder = WebApplication.CreateBuilder(args.Where(arg => arg is not "--create-admin" and not "--reset-admin" and not "--upgrade-framework" and not "--migrate").ToArray());
 
 builder.Services.AddHDWebFramework(builder.Configuration);
 builder.Services.ConfigureHostingKeys(builder.Configuration, builder.Environment);
@@ -16,6 +18,13 @@ builder.Services.AddAdminSecurity(builder.Environment.IsDevelopment());
 builder.Services.AddHostedService<HDWebFramework.Infrastructure.Notifications.EmailDeliveryWorker>();
 
 var app = builder.Build();
+if (args.Contains("--migrate"))
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    await scope.ServiceProvider.GetRequiredService<HDWebFrameworkDbContext>().Database.MigrateAsync();
+    Console.WriteLine("Database bijgewerkt.");
+    return;
+}
 if (args.Contains("--upgrade-framework"))
 {
     await HDWebFramework.Infrastructure.Security.FrameworkSettingsUpgrade.UpgradeAsync(app.Services);

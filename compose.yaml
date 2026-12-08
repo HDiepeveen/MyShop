@@ -1,0 +1,69 @@
+name: hdwebframework-test
+x-app: &app
+  image: hdwebframework:test
+  build: .
+  environment:
+    ASPNETCORE_ENVIRONMENT: Production
+    # App is reachable only through the proxy; no application port is published.
+    ASPNETCORE_FORWARDEDHEADERS_ENABLED: "true"
+    ConnectionStrings__HDWebFramework: "Server=db;Database=HDWebFrameworkTest;User Id=sa;Password=${SQL_PASSWORD:?Set SQL_PASSWORD in .env};Encrypt=True;TrustServerCertificate=True"
+    Hosting__DataProtectionKeyPath: /app/App_Data/keys
+    Email__Enabled: "false"
+  volumes:
+    - app-data:/app/App_Data
+  networks: [private]
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${SQL_PASSWORD:?Set SQL_PASSWORD in .env}
+      MSSQL_MEMORY_LIMIT_MB: 2048
+    volumes:
+      - database:/var/opt/mssql
+    networks: [private]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  migrate:
+    <<: *app
+    command: ["--migrate"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    <<: *app
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  proxy:
+    image: caddy:2
+    ports:
+      - "127.0.0.1:8443:443"
+    environment:
+      TEST_PASSWORD_HASH: ${TEST_PASSWORD_HASH:?Set TEST_PASSWORD_HASH in .env}
+    volumes:
+      - ./deploy/docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [private]
+    depends_on: [app]
+    restart: unless-stopped
+
+networks:
+  private:
+volumes:
+  database:
+  app-data:
+  caddy-data:
+  caddy-config:

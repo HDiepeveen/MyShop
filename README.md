@@ -74,3 +74,7 @@ Productnaam: **HD Web Framework**. Technische projectnaam: **HDWebFramework**. O
 Solution, bronmappen, namespaces, cookies, browseropslag en ontwikkelinstellingen gebruiken de nieuwe technische naam. De bedrijfsnaam en bestaande gegevens blijven behouden. Alleen omzettingscode leest tijdelijk oude identifiers om opgeslagen browsergegevens en versleutelde instellingen over te nemen; nieuwe waarden worden met de nieuwe naam opgeslagen. Bestaande gebruikers melden zich opnieuw aan.
 
 De lokale projectmap heet HDWebFramework. De lokale werkdatabase heet HDWebFrameworkPaymentAcceptance_20261007. Hosting-databasegegevens zijn door de provider toegewezen en blijven ongewijzigd. Bij een hostingupdate wordt de gegenereerde web.config voor HDWebFramework.Api.dll gebruikt; behoud productie-instellingen en App_Data met de bestaande sleutels. Zie [Naamswijziging](docs/framework-rename.md).
+
+## Docker-testomgeving
+
+Zie [Docker-testomgeving](docs/docker-testomgeving.md) voor een afzonderlijke testinstallatie op Linux Mint of Docker Desktop.
